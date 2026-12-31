@@ -1,89 +1,69 @@
-.split-button {
-  position: relative;
-  width: 128px;
-  height: 48px;
-  border: none;
-  border-radius: 6px;
-
-  overflow: hidden;
-  cursor: pointer;
-  transition: transform 0.3s;
+body:has(.club-menu), body:has(.match) {
+	background: #f4f1e6;
+	overflow: auto;
+	color: #183e30;
 }
-
-.split-button:focus {
-  outline: 2px solid #3b82f6;
-  outline-offset: 2px;
+.club-menu, .match { margin: auto; font-family: system-ui, sans-serif; }
+.club-menu {
+	width: min(100%, 54rem);
+	display: grid;
+	grid-template-columns: 1fr 1.12fr;
+	background: #fffcf2;
+	border: 1px solid #bac2ad;
+	box-shadow: 0 12px 36px #243c2410;
 }
-
-.slide-red,
-.slide-blue {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 100%;
-  height: 100%;
-  transition: transform 0.4s ease-in-out;
+.club-poster {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	background: #174a37;
+	color: #fff6d7;
+	padding: clamp(1.5rem, 4vw, 3rem);
+	min-height: 21rem;
 }
-
-.slide-red {
-  background-color: #ef4444;
-  transform: translate(-100%, -100%);
+.club-poster h1, .mode-panel h2, .match h1 {
+	font-family: Georgia, serif;
+	letter-spacing: -.06em;
+	text-align: left;
+	margin: 0;
 }
-
-
-.slide-blue {
-  background-color: #3b82f6;
-  transform: translate(100%, 100%);
+.club-poster h1 { font-size: clamp(4rem, 8vw, 7rem); line-height: .87; }
+.club-poster em { color: #d5e59a; font-weight: normal; }
+.knight-print {
+	position: absolute; bottom: -2rem; right: -1rem;
+	font: 13rem/1 Georgia, serif; color: #173f30;
+	width: 14rem; height: 14rem; text-align: center;
+	border-radius: 50%; background: repeating-linear-gradient(-45deg,#c3d690 0 2px,#aec980 2px 5px);
+	z-index: -1;
 }
-
-.split-button:hover .slide-red {
-  transform: translate(0, 0);
-  clip-path: polygon(0 0, 100% 0, 0 100%);
+.mode-panel { padding: clamp(1.25rem, 4vw, 3rem); align-self: center; }
+.mode-panel h2, .match h1 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1.3rem; }
+.mode, .match-tools button { color: inherit; cursor: pointer; }
+.mode {
+	display: flex; align-items: center; gap: .9rem; width: 100%;
+	padding: 1rem .6rem; border: 0; border-top: 1px solid #c9cfbc;
+	text-align: left; background: transparent;
 }
-
-.split-button:hover .slide-blue {
-  transform: translate(0, 0);
-  clip-path: polygon(100% 0, 100% 100%, 0 100%);
-}
-
-.button-text {
-  position: relative;
-  z-index: 1;
-  color: white;
-  font-family: system-ui, sans-serif;
-  font-weight: 500;
-  mix-blend-mode: difference; /* Makes text visible on both colors */
-  
-}
-
-
-.startBtn {
-  cursor: pointer;
-  border: none;
-  width: 200px;
-
-  margin: 1rem;
-  padding: 0.5rem;
-
-  content: center;
-} 
-
-
-
-
-.btn {
-  all: unset;
-  display: flex;
-  height: 40px;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.35rem;
-  font-weight: 600;
-  background-color: #f2f2f2;
-  cursor: pointer;
-}
-
-.btn:active {
-  width: 195px;
-  height: 35px;
+.mode:last-child { border-bottom: 1px solid #c9cfbc; }
+.mode:hover, .mode:focus-visible, .match-tools button:hover { background: #e5edd4; }
+.mode strong, .mode small { display: block; }
+.mode small, .score-strip small { color: #536254; }
+.mode small { margin-top: .2rem; }
+.piece-icon { font: 2rem Georgia, serif; width: 2.25rem; text-align: center; }
+.arrow { margin-left: auto; }
+.mode:focus-visible, .match-tools button:focus-visible { outline: 2px solid #245440; outline-offset: 2px; }
+.match { display: flex; flex-direction: column; align-items: center; width: 320px; max-width: 100%; }
+.match-tools, .score-strip { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+.match-tools button { border: 1px solid #b7c2ac; border-radius: 4px; background: #fffcf2; padding: .55rem .85rem; }
+.match h1 { align-self: start; margin: 1rem 0; }
+.score-strip { box-sizing: border-box; padding: .6rem; gap: .45rem; background: #fffcf2; border-block: 1px solid #c9cfbc; }
+.score-strip strong { display: flex; align-items: center; gap: .45rem; }
+.score-strip i { width: .7rem; height: .7rem; background: #29362e; border: 1px solid #647463; border-radius: 50%; }
+.score-strip .white-side { background: white; }
+.score-strip small { white-space: nowrap; }
+.captures { flex: 1; line-height: 1; }
+@media (max-width: 620px) {
+	.club-menu { grid-template-columns: 1fr; max-width: 25rem; }
+	.club-poster { min-height: 8rem; }
+	.knight-print { font-size: 9rem; width: 10rem; height: 10rem; }
 }

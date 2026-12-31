@@ -1,7 +1,7 @@
 <script lang="ts">
 	import '$lib/assets/board.css';
 
-	import { createEventDispatcher, tick } from 'svelte';
+	import { createEventDispatcher, onDestroy, tick } from 'svelte';
 	const dispatch = createEventDispatcher();
 	import ChessPiece from '$routes/ChessPiece.svelte';
 	import type { MoveHistory, SquareOnBoard, ValidMove } from '$types/board';
@@ -51,9 +51,19 @@
 	// $inspect(botMoves);
 	// $inspect(botCurrentMove);
 
+	const timers = new Set<ReturnType<typeof setTimeout>>();
+	function delay(action: () => void, ms: number) {
+		const timer = setTimeout(() => {
+			timers.delete(timer);
+			action();
+		}, ms);
+		timers.add(timer);
+	}
+	onDestroy(() => timers.forEach(clearTimeout));
+
 	$effect(() => {
 		if (botVsBot)
-			setTimeout(() => {
+			delay(() => {
 				vsBots();
 			}, 1000);
 	});
@@ -194,7 +204,7 @@
 
 				calcMoves(board, moveHistory);
 				// setTimeout(() => {}, 1000);
-				setTimeout(() => {
+				delay(() => {
 					if (selectedColor === 'white' && cpu) {
 						currentPlayer = 'black';
 
@@ -266,7 +276,7 @@
 			botCurrentMove -= 1;
 
 		currentPlayer = currentPlayer === 'black' ? 'white' : 'black';
-		setTimeout(() => {
+		delay(() => {
 			recursive();
 		}, 2000);
 	}
@@ -308,8 +318,8 @@
 	<div class="player-name">Player 1</div>
 	<div class="score">{myKills.length}</div>
 </div> -->
-<h2 class="turn-text">
-	Its {currentPlayer}'s turn
+<h2 class="turn-text" aria-live="polite">
+	{currentPlayer === 'white' ? 'White' : 'Black'} to move
 </h2>
 <!-- kills: {kills.length} -->
 <div class="chess-board">
@@ -345,20 +355,10 @@
 
 <style>
 	.turn-text {
-		-webkit-box-pack: center;
-		-ms-flex-pack: center;
-		-webkit-justify-content: center;
-		justify-content: center;
-		display: -webkit-box;
-		display: -ms-flexbox;
-		display: -webkit-flex;
-		display: flex;
-		font-weight: 800;
-		font-size: 1.125rem; /* 18px */
-		line-height: 1.75rem; /* 28px */
-		color: rgb(33, 33, 33);
+		color: #245440;
+		font: 600 .85rem system-ui, sans-serif;
+		margin: .65rem 0;
 	}
-
 	.chess-square:hover .chess-piece {
 		pointer-events: all;
 	}
